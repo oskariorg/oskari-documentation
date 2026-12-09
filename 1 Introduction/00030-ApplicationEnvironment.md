@@ -1,6 +1,6 @@
 ## Application environment
 
-An Oskari-based web application consists of frontend code for browser-based user interface and backend functionalities that are run on the server. The user interface is implemented in JavaScript and the server functionality in Java. Both the frontend and the backend are built with extensibility in mind.
+An Oskari-based web application consists of frontend code for a browser-based user interface and backend functionalities that are run on the server. The user interface is implemented in JavaScript and the server functionality in Java. Both the frontend and the backend are built with extensibility in mind.
 
 An example for building your own service is provided in the template repositories, `sample-application` and `sample-server-extension`. They can be run as is and provide an easy starting point for customizing the service.
 
@@ -37,7 +37,7 @@ mindmap
 
 ### Data source overview
 
-Data is usually fetched to Oskari from other services so you can fully utilize an existing spatial data infrastructure. It's more about separation of concerns regarding the software. Nothing stops you from hosting separate data services just for Oskari if needed.
+Data is usually fetched into Oskari from other services so you can fully utilize an existing spatial data infrastructure. It's more about separation of concerns regarding the software. Nothing stops you from hosting separate data services just for Oskari if needed.
 
 ```mermaid
 mindmap
