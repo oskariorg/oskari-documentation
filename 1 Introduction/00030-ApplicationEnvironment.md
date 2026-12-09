@@ -13,7 +13,7 @@ The diagrams below show the general idea of Oskari.
 ```mermaid
 mindmap
   root((Oskari-based service))
-    appServer(Service webapp)
+    appServer(Application backend)
       (Configuration)
       (Custom functionality)
       (User management integration)
@@ -23,7 +23,7 @@ mindmap
         Handling user generated data
         Role-based<br>authorization
         Backend for UI functionalities
-    appFrontend(Service frontend)
+    appFrontend(Application frontend)
       (Application theme)
       (Localization overrides)
       (Application specific functionality)

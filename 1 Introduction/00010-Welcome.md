@@ -20,7 +20,7 @@ Oskari's GitHub repositories can be found under https://github.com/oskariorg wit
 - [oskari-server](https://github.com/oskariorg/oskari-server)
 - [oskari-documentation](https://github.com/oskariorg/oskari-documentation)
 
-The template repositories, `sample-application` (Oskari's frontend) and `sample-server-extension` (Oskari's backend), can be used for generating your own customized Oskari-based applications. If you are not developing Oskari itself but creating an Oskari-based application, these repositories are for you. 
+The template repositories, `sample-application` (frontend) and `sample-server-extension` (backend), can be used for generating your own customized Oskari-based applications. If you are not developing Oskari itself but creating an Oskari-based application, these repositories are for you. 
 
 If you want to see how Oskari works, how the framework/library/common functionalities are implemented or contribute code to Oskari, take a look at the `oskari-frontend` and `oskari-server` repositories. 
 
@@ -42,9 +42,9 @@ Oskari has a separate frontend and backend that combine into an Oskari-based ser
 
 **Oskari's frontend** is a JavaScript-based collection of "bundles". A bundle in Oskari is a technical term used to describe a frontend code package that implements a specific functionality. Developers can easily use the bundles to mix and match different functionalities and used as building blocks for their own Oskari-based application. The frontend's GitHub repository can be found [here](https://github.com/oskariorg/oskari-frontend).
 
-**The Oskari backend** is a Java web application built with Maven that can be deployed to a Java Servlet container like Tomcat or Jetty. It is implemented [in the `oskari-server` repository](https://github.com/oskariorg/oskari-server) and consists of Maven modules that can be used as building blocks for Oskari-based webapps. Oskari.org provides a Maven repository as an easy way to use these in Oskari-based applications.
+**The Oskari backend** consists of Java libraries (Maven modules) in the [`oskari-server` repository](https://github.com/oskariorg/oskari-server). They are used as building blocks for a Java web application that is built with Maven and deployed to a Java Servlet container like Tomcat or Jetty. Oskari.org provides a Maven repository as an easy way to use these in Oskari-based applications.
 
-**`sample-server-extension`** is a template repository that can be used to quickly start working on **a customized backend** for an Oskari-based service. It can be found [here](https://github.com/oskariorg/sample-server-extension).
+**`sample-server-extension`** is a template repository that can be used to quickly start working on **a customized application backend** for an Oskari-based service. It can be found [here](https://github.com/oskariorg/sample-server-extension).
 
 **`sample-application`** is a Single Page Application (SPA) that uses the bundles from `oskari-frontend` for creating an Oskari-based application. It is a template repository that can be used to quickly start working on **a customized application frontend** and can be found [here](https://github.com/oskariorg/sample-application).
 
