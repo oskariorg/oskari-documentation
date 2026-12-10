@@ -5,7 +5,19 @@ A bundle can be considered as a building block in an Oskari application. A bundl
 The implementation details of a bundle should not really matter, but the API and the functionality they provide should be documented and either be backwards compatible or any changes need to be documented in the changelog.
 Notice that changes to the API can be very hard to manage for developers that use it to control embedded maps that are published from Oskari-based services that they themselves don't control. The API changes for the embedded maps at that exact time when the Oskari instance is updated with new version. It is good to keep in mind when designing API changes.
 
+The same functionality can have multiple implementations. If the APIs of the implementations match, they can share the same id and be used as drop-in replacements for each other. However, the same functionality can be provided by bundles with different ids if their APIs don't match or they have different use cases. For example, the search UI is implemented in the `search` bundle with a window-like UI (see Tile/Flyout), but it's also provided as part of the `mapmodule` bundle as a small on-map text field.
+
 A comprehensive versioned documentation of all available bundles in `oskari-frontend` can be found [here](https://oskari.org/documentation/api/bundles/latest/) (generated from the [api-folder](https://github.com/oskariorg/oskari-frontend/tree/master/api)).
+
+### Communication between bundles
+
+* Bundles can provide an API for other bundles to request some operation through a request handler.
+* A bundle can provide a request class and register a handler for the request in the Oskari framework. This is referred to as the request API for the bundle and should be fairly stable.
+* Another bundle can then send the request which will be processed by the other bundle.
+* Another way to communicate with other bundles is to send out an event through the Oskari framework.
+* Any bundle registered as an event listener for the given event is then notified about the event.
+
+See [Bundle API](00040-BundleAPI.md) for details on requests, events and services.
 
 ### Bundle implementation
 
@@ -49,6 +61,10 @@ A good practice is to separate the bundle instance to its own file and import it
 
 **Note!** Making the bundle accessible in your application with import on `main.js` only means that the code is packaged as part of the javascript file that is loaded by the end-users browser.
 It doesn't mean it gets run/started on your application.
+
+#### Lazy loading bundles
+
+An application needs to import every bundle that could be started in it. For example, the `embedded` application in `sample-application` references all the bundles that users can select when publishing maps from the geoportal. To keep the downloaded file small, use the `oskari-bundle` loader for bundles that are always used (like the map) and the `oskari-lazy-bundle` loader for bundles that see less use (like thematic maps). This way the file that end-users need to download when opening the map only includes the commonly used bundles, while the more specific functionalities are loaded only when they are used.
 
 ### Starting a bundle as part of an application
 

@@ -40,7 +40,7 @@ Here is a brief technical overview of Oskari. More information about the browser
 
 Oskari has a separate frontend and backend that combine into an Oskari-based service.
 
-**Oskari's frontend** is a JavaScript-based collection of "bundles". A bundle in Oskari is a technical term used to describe a frontend code package that implements a specific functionality. Developers can easily use the bundles to mix and match different functionalities and used as building blocks for their own Oskari-based application. The frontend's GitHub repository can be found [here](https://github.com/oskariorg/oskari-frontend).
+**Oskari's frontend** is a JavaScript-based collection of "bundles". A bundle is a frontend code package that implements a specific functionality, and bundles are used as building blocks for Oskari-based applications. See [Bundles](../3%20Frontend%20framework/00030-Bundles.md) for more information. The frontend's GitHub repository can be found [here](https://github.com/oskariorg/oskari-frontend).
 
 **The Oskari backend** consists of Java libraries (Maven modules) in the [`oskari-server` repository](https://github.com/oskariorg/oskari-server). They are used as building blocks for a Java web application that is built with Maven and deployed to a Java Servlet container like Tomcat or Jetty. Oskari.org provides a Maven repository as an easy way to use these in Oskari-based applications.
 

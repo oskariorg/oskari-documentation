@@ -8,14 +8,6 @@ Bundles are used as uniform containers to ship and share new functionality to th
 
 A bundle can work "as is" for providing its functionality with its own user interface and/or it can provide a documented API that can be used to interact with the functionality programmatically. One example of a bundle that doesn't have a UI itself would be a bundle called `drawtools` that only provides an API that is used by measurement tools, my places functionality and others that have the user "draw" something on the map. The API also helps in implementing customized drop-in replacements for functionalities when required.
 
-**Bundle functionality**
-
-* Bundles can provide an API for other bundles to request some operation through a request handler.
-* A bundle can provide a request class and register a handler for the request in the Oskari framework. This is referred to as the request API for the bundle and should be fairly stable.
-* Another bundle can then send the request which will be processed by the other bundle.
-* Another way to communicate with other bundles is to send out an event through the Oskari framework.
-* Any bundle registered as an event listener for the given event is then notified about the event.
-
 **For further info about bundles, see [Bundles](../3%20Frontend%20framework/00030-Bundles.md).** Applications can and usually do use many of the bundles provided in `oskari-frontend`. **You can find a list of these bundles in the [bundle documentation](/documentation/api/bundles).**
 
 ### Frontend source code and folder structure
@@ -34,4 +26,4 @@ The `sample-application` source code has the following folder structure:
 ```
 The applications folder has for example `geoportal` and `embedded` as applications because they use different sets of bundles.
 For `sample-application`, the `geoportal` is what you expect to see when opening the Oskari application. It lists all the bundles that will be used on different `geoportal` views on the example application (https://demo.oskari.org).
-The `embedded` application references the bundles that users can select to be included when publishing maps from the geoportal. We need to reference any bundle that could be started on an embedded map, but we can still optimize by using the `oskari-bundle` loader for ones that are always used (like the map) and use `oskari-lazy-bundle` to reference ones that see less use (like thematic maps). This way the file that end-users need to download when opening the map only includes the commonly used bundles, which keeps the file size smaller while still enabling users to use the more specific functionalities that are only loaded when used on the embedded maps.
+The `embedded` application references the bundles that users can select to be included when publishing maps from the geoportal. Bundles that are rarely used can be loaded only when needed (lazy loading), see [Bundles](../3%20Frontend%20framework/00030-Bundles.md#lazy-loading-bundles).
