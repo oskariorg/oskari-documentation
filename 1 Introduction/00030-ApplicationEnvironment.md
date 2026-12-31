@@ -54,7 +54,6 @@ mindmap
       (OGC API features)
       (WMTS)
       (ArcGIS)
-      (3D Tiles)
       (Vector tiles)
       (Bing)
 ```

@@ -61,7 +61,6 @@ Oskari frontend uses the following libraries and technologies (for details see `
 * jQuery (older UI implementations, migrating towards React)
 * React (current UI implementations)
 * Ant Design (UI components and icons)
-* CesiumJS (3d map implementation)
 * Lo-Dash
 * geostats.js
 * D3.js
